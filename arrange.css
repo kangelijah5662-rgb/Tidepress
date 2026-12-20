@@ -1,0 +1,164 @@
+#arranger {
+  width: min(94%, 690px);
+  padding: 22px;
+  color: #193933;
+  overscroll-behavior: contain;
+}
+#arranger fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+#arranger .ar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+#arranger button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  padding: 0 12px;
+}
+#arranger button:is([data-ar="add"], [data-ar="play"]) {
+  background: #193933;
+  color: white;
+}
+#arranger button[data-ar="remove"] {
+  color: #a43420;
+}
+#arranger select,
+#arranger input {
+  min-width: 0;
+  font-size: 16px;
+}
+#ar-title {
+  margin-bottom: 14px;
+}
+#arranger label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  white-space: nowrap;
+}
+#arranger label select {
+  width: auto;
+}
+#ar-list {
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+#ar-list li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 8px;
+  border-top: 1px solid var(--line);
+}
+#ar-list .ar-active {
+  background: #f6ead7;
+  box-shadow: inset 3px 0 #ad3823;
+}
+#arranger .ar-index {
+  font: italic 21px Georgia;
+  color: #a63824;
+}
+#arranger .ar-name b {
+  display: block;
+  font:
+    bold 20px "Songti SC",
+    serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#arranger .ar-name div,
+#ar-save,
+#ar-where {
+  font-size: 13px;
+  color: #52665d;
+  line-height: 1.55;
+}
+#arranger .ar-tools,
+#ar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  grid-column: 2/-1;
+}
+#arranger .ar-tools button {
+  font-size: 14px;
+  padding: 0 10px;
+}
+#arranger .ar-bottom {
+  background: #fcfaf2;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+#ar-audio {
+  width: 100%;
+  margin: 0 0 12px;
+}
+#ar-status {
+  margin: 8px 0;
+  color: #963520;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 540px) {
+  #arranger {
+    padding: 16px;
+  }
+  #ar-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+    padding: 12px 5px;
+  }
+  #arranger .ar-index {
+    display: none;
+  }
+  #arranger .ar-tools {
+    grid-column: 1/-1;
+  }
+  #arranger .ar-tools button {
+    padding: 0 8px;
+  }
+  #ar-actions button {
+    flex: 1 1 42%;
+    padding: 0 5px;
+  }
+}
+#arranger > .ar-row:first-child {
+  position: sticky;
+  top: -22px;
+  z-index: 1;
+  padding-block: 6px;
+  background: #fcfaf2;
+}
+#arranger :is(button, select, input) {
+  scroll-margin-top: 64px;
+}
+@media (max-width: 540px) {
+  #arranger > .ar-row:first-child {
+    top: -16px;
+  }
+  #arranger .ar-tools {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #arranger .ar-tools button {
+    grid-column: span 2;
+  }
+  #arranger .ar-tools button:is([data-ar="edit"], [data-ar="replace"]) {
+    grid-column: span 3;
+    grid-row: 2;
+  }
+  #arranger .ar-tools button[data-ar="remove"] {
+    grid-column: 5/7;
+    grid-row: 1;
+  }
+}

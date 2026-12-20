@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>潮刻 · 小岞岛音乐工坊</title
+  ><link rel="stylesheet" href="style.css" /><link
+    rel="stylesheet"
+    href="arrange.css"
+  />
+  <link rel="stylesheet" href="keys.css" />
+  <link rel="stylesheet" href="ensemble.css" />
+  <body>
+    <header>
+      <nav>
+        <strong
+          ><svg viewBox="0 0 44 44" width="40" fill="#b63823">
+            <rect width="44" height="44" rx="7" />
+            <circle cx="29" cy="12" r="5" fill="#fff6df" />
+            <path
+              d="M5 23Q12 13 21 21T39 23M5 29Q12 19 21 27T39 29M5 35Q12 25 21 33T39 35"
+              stroke="#fff6df"
+              stroke-width="2.4"
+              fill="none"
+            /></svg
+          >潮刻 <small>TIDEPRESS</small></strong
+        ><button data-act="arrange" data-i="arrange">编曲</button
+        ><button data-act="book" data-i="book">曲册</button
+        ><button data-act="help" data-i="help" aria-label="使用指南">
+          <span>指南</span></button
+        ><button class="dark" data-act="export" data-i="download">导出</button>
+      </nav>
+    </header>
+    <main>
+      <section class="print">
+        <canvas
+          id="sea"
+          tabindex="0"
+          aria-label="绘制声部。左右键选拍，上下键调整，删除键休止"
+        ></canvas>
+        <div class="caption">
+          <small>小岞岛声景 &nbsp; / &nbsp; XIAOZUO</small>
+          <h1 id="title"></h1>
+          <button data-act="compose" data-i="pen">写一句成曲</button>
+        </div>
+        <button
+          class="expand"
+          data-act="focus"
+          data-i="expand"
+          aria-label="切换沉浸模式"
+        ></button>
+      </section>
+      <section class="transport">
+        <button id="play" data-act="play" aria-label="播放"></button
+        ><button data-act="reset" data-i="reset" aria-label="回到开头"></button>
+        <div class="timeline">
+          <div class="row"><b id="time"></b><small id="bar"></small></div>
+          <input
+            type="range"
+            id="seek"
+            min="0"
+            max="31.99"
+            step=".01"
+            aria-label="播放位置"
+          />
+        </div>
+        <button
+          id="record"
+          data-act="record"
+          title="录下现场演奏，再按一次保存"
+          aria-label="录下现场演奏"
+          aria-pressed="false"
+        >
+          <i></i><span>录音</span></button
+        ><button class="param" data-act="settings">
+          <small>速度 BPM</small><b id="tempo"></b></button
+        ><button class="param" data-act="settings">
+          <small>调式</small><b id="mode"></b></button
+        ><button
+          data-act="settings"
+          data-i="mix"
+          aria-label="演奏设置"
+        ></button>
+      </section>
+      <div class="heading">
+        <h2>绘制声部</h2>
+        <span id="hint">选一种乐器，在海面上拖动画出旋律</span
+        ><button data-act="keys" data-i="keys">精修</button
+        ><button data-act="undo" data-i="undo" aria-label="撤销"></button
+        ><button data-act="redo" data-i="redo" aria-label="重做"></button>
+      </div>
+      <section id="tracks"></section>
+      <footer>
+        <button data-act="island" data-i="compass" id="direction"></button
+        ><button data-act="route" id="routeButton">画路线</button
+        ><button data-act="erase" data-i="erase">清空本轨</button
+        ><button data-act="ensemble" data-i="ensemble">合奏挑战</button
+        ><button data-act="featured" data-i="play" class="featured">
+          听《走到灯亮》</button
+        ><small id="saved"></small>
+      </footer>
+    </main>
+    <dialog aria-labelledby="heading">
+      <div class="row">
+        <h2 id="heading"></h2>
+        <button data-act="close" data-i="close" aria-label="关闭"></button>
+      </div>
+      <div id="panel"></div>
+    </dialog>
+    <input hidden id="file" type="file" accept=".png,.jpg,.jpeg,.webp,.json" />
+    <div id="toast" role="status"></div>
+    <script src="island.js"></script>
+    <script src="score.js"></script>
+    <script src="audio.js"></script>
+    <script src="art.js"></script>
+    <script src="card.js"></script>
+    <script src="atlas.js"></script>
+    <script src="stems.js"></script>
+    <script src="live.js"></script>
+    <script src="weave.js"></script>
+    <script src="arrange.js"></script>
+    <script src="film.js"></script>
+    <script src="route.js"></script>
+    <script src="keys.js"></script>
+    <script src="journey.js"></script>
+    <script src="listening.js"></script>
+    <script src="song-midi.js"></script>
+    <script src="printable.js"></script>
+    <script src="hum.js"></script>
+    <script src="ensemble.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

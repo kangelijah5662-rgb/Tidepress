@@ -1,0 +1,242 @@
+#keys-editor {
+  width: min(96%, 900px);
+  max-height: 94dvh;
+  padding: 22px;
+  overscroll-behavior: contain;
+  --ink: #193933;
+  --rust: #a43420;
+}
+#keys-editor .ky-row,
+#ky-tracks {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 9px 0;
+}
+#keys-editor .ky-row:first-child {
+  margin-top: 0;
+  justify-content: space-between;
+}
+#keys-editor button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  touch-action: manipulation;
+}
+#keys-editor button[aria-pressed="true"],
+#keys-editor [data-ky="apply"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff8e8;
+}
+#ky-tracks button {
+  flex: 1;
+}
+#ky-now {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+#ky-roll {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  padding: 7px;
+  background: #173c3a;
+  border-radius: 10px;
+  gap: 2px;
+}
+#keys-editor #ky-roll button {
+  display: grid;
+  grid-template-rows: 17px 42px 18px;
+  gap: 2px;
+  justify-content: stretch;
+  padding: 5px 0;
+  background: #24504a;
+  color: #fff2ce;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+#keys-editor #ky-roll button:nth-child(4n + 1) {
+  border-left-color: #9ea889;
+}
+#keys-editor #ky-roll button[aria-pressed="true"] {
+  background: #923925;
+  border-color: #ffdd99;
+}
+@media (hover: hover) {
+  #keys-editor #ky-roll button:hover {
+    border-color: #ffdd99;
+  }
+}
+#keys-editor #ky-roll button.ky-playing {
+  box-shadow:
+    inset 0 -4px #ffd060,
+    inset 0 3px #ffd060;
+}
+#ky-roll small,
+#ky-roll em {
+  font:
+    12px ui-monospace,
+    monospace;
+  text-align: center;
+}
+#ky-roll i {
+  position: relative;
+  align-self: stretch;
+  margin: 3px 0;
+  background: repeating-linear-gradient(transparent 0 8px, #fff1b918 8px 9px);
+}
+#ky-roll i:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: var(--height);
+  transform: translate(-50%, 50%);
+  width: 12px;
+  height: 6px;
+  border: 1.5px solid #ffdf94;
+  border-radius: 5px;
+}
+#ky-roll .ky-hitbeat i:after {
+  background: #ffdf94;
+}
+#ky-roll .ky-rest i:after {
+  display: none;
+}
+#keys-editor .ky-read {
+  min-height: 32px;
+  gap: 14px;
+  font-size: 14px;
+}
+#ky-note {
+  font:
+    700 22px Georgia,
+    serif;
+  color: var(--rust);
+}
+#ky-hit,
+#ky-hint {
+  color: #586861;
+}
+#ky-pads {
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 12px;
+}
+#keys-editor #ky-pads button {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: linear-gradient(#f5ecda, #fffdf4);
+  box-shadow: 0 4px 0 #c7c2ad;
+  height: 88px;
+  padding: 4px 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#keys-editor #ky-pads button.ky-pitch {
+  border-color: var(--rust);
+  color: var(--rust);
+  box-shadow: 0 4px 0 var(--rust);
+}
+#ky-pads kbd {
+  font:
+    13px ui-monospace,
+    monospace;
+  color: #576860;
+}
+#ky-pads b {
+  font:
+    700 18px Georgia,
+    serif;
+}
+#ky-pads span {
+  font-size: 12px;
+}
+#ky-pads span:empty {
+  display: none;
+}
+#ky-pads .ky-hit {
+  animation: ky-strike 0.22s ease-out;
+}
+@keyframes ky-strike {
+  from {
+    filter: sepia(0.8) brightness(0.82);
+    transform: translateY(3px);
+  }
+}
+#keys-editor p {
+  margin: 6px 0;
+  font-size: 13px;
+}
+#keys-editor .ky-tools button {
+  font-size: 14px;
+  padding: 0 9px;
+}
+#ky-warn,
+#ky-status {
+  color: var(--rust);
+}
+#keys-editor .ky-foot {
+  position: sticky;
+  bottom: -22px;
+  margin: 10px 0 0;
+  background: #fcfaf2;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+#keys-editor [data-ky="cancel"] {
+  margin-left: auto;
+}
+#keys-editor button {
+  scroll-margin-bottom: 72px;
+}
+#keys-editor button:focus-visible {
+  outline: 3px solid #e49423;
+  outline-offset: -3px;
+}
+@media (max-width: 720px) {
+  #keys-editor {
+    padding: 12px;
+  }
+  #keys-editor button {
+    padding: 0 8px;
+    font-size: 14px;
+  }
+  #ky-roll {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    padding: 4px;
+  }
+  #keys-editor #ky-roll button {
+    grid-template-rows: 13px 23px 14px;
+    gap: 1px;
+    padding: 3px 0;
+  }
+  #ky-pads {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #keys-editor #ky-pads button {
+    height: 67px;
+    gap: 2px;
+  }
+  #ky-pads b {
+    font-size: 15px;
+  }
+  #keys-editor .ky-foot {
+    bottom: -12px;
+  }
+  #keys-editor .ky-read {
+    gap: 8px;
+  }
+  #ky-tracks button {
+    padding: 0 4px;
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ky-pads .ky-hit {
+    animation: none;
+  }
+}

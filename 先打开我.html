@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>潮刻 · 从小岞出发</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f6f1e4;
+      color: #173c39;
+      margin: 0;
+      font:
+        16px/1.75 -apple-system,
+        "PingFang SC",
+        sans-serif;
+    }
+    main {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+    header,
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 22px 0;
+    }
+    header b,
+    h1,
+    h2 {
+      font-family: "Songti SC", serif;
+      margin: 0;
+    }
+    header b {
+      font-size: 27px;
+      letter-spacing: 4px;
+    }
+    small {
+      font: 600 12px monospace;
+      letter-spacing: 2px;
+      color: #96341f;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: 5px;
+    }
+    a:hover {
+      color: #a23722;
+    }
+    .btn {
+      display: inline-block;
+      padding: 9px 21px;
+      background: #193d39;
+      color: #fff9e7;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: #a23722;
+      color: white;
+    }
+    .hero {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      height: clamp(320px, 38vw, 485px);
+    }
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 125%;
+      object-fit: fill;
+    }
+    .hero div {
+      position: absolute;
+      left: 4%;
+      top: 6%;
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 75px);
+      letter-spacing: 0.08em;
+      line-height: 1.35;
+    }
+    .hero .btn {
+      background: #ac3924;
+      margin-top: 8px;
+    }
+    section {
+      padding: 34px 0;
+      border-bottom: 1px solid #173c3933;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 42px;
+      align-items: center;
+    }
+    h2 {
+      font-size: 30px;
+      margin: 5px 0;
+    }
+    p {
+      margin: 8px 0 20px;
+    }
+    video,
+    section img {
+      display: block;
+      width: 100%;
+      border-radius: 9px;
+    }
+    audio {
+      width: 100%;
+      margin: 8px 0;
+    }
+    footer {
+      font-size: 13px;
+    }
+    strong {
+      color: #a03924;
+    }
+    a:focus-visible {
+      outline: 3px solid #d39438;
+    }
+    @media (max-width: 680px) {
+      section {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 25px 0;
+      }
+      .hero {
+        height: 300px;
+      }
+      .hero img {
+        object-fit: cover;
+        object-position: 58% top;
+      }
+      .hero div {
+        background: #fff6dbdb;
+        padding: 10px;
+        border-radius: 6px;
+      }
+      .hero small {
+        font-size: 10px;
+      }
+      header small {
+        display: none;
+      }
+      h2 {
+        font-size: 25px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b>潮刻 <small>TIDEPRESS</small></b
+      ><a class="btn" href="release/潮刻.html">打开音乐工坊</a>
+    </header>
+    <div class="hero">
+      <img alt="" src="release/小岞，潮生.png" />
+      <div>
+        <small>小岞岛声景　 /　 六段组曲</small>
+        <h1>走到灯亮</h1>
+        <a class="btn" href="release/走到灯亮.html">▶　打开可演奏专辑</a>
+      </div>
+    </div>
+    <section>
+      <div>
+        <small>01　听一遍　 /　 02′24″</small>
+        <h2>一条路，六段音乐</h2>
+        <p>
+          从石阶出发，翻过岭，等到东岬灯亮。红点在地图上走，四道浪依次唱出琴、笛、弦和鼓。最后一段，开头的琴句又回来了。
+        </p>
+        <a href="release/走到灯亮.m4a">只听音频</a>　<a
+          href="release/走到灯亮.tide-song.json"
+          download
+          >保存六段曲谱</a
+        >　<a href="release/走到灯亮-排练谱.pdf">排练谱 PDF</a>　<a
+          href="release/走到灯亮.mid"
+          download
+          >MIDI</a
+        >
+      </div>
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        src="release/走到灯亮.mp4"
+      ></video>
+    </section>
+    <section>
+      <img src="godot/漫游.png" alt="小岞岛声音漫游画面" />
+      <div>
+        <small>02　自己走　 /　 五个停听点</small>
+        <h2>换条路，听另一版</h2>
+        <p>
+          在本文件旁找到 <strong>release → 漫游</strong>。Mac 双击
+          Tidepress.app，Windows 打开 Windows 文件夹里的
+          Tidepress.exe。点地名自动走，按 N 入夜。离海越近，潮鼓越响。
+        </p>
+        <p>
+          按 <strong>P</strong> 保存足迹，把 JSON
+          拖进工坊，点「沿路线写六段组曲」。也可以直接拿这份<a
+            href="release/漫游/五站足迹.json"
+            download
+            >五站足迹</a
+          >试试。
+        </p>
+      </div>
+    </section>
+    <section>
+      <div>
+        <small>03　动手改　 /　 四条浪线</small>
+        <h2>在海上写一句旋律</h2>
+        <p>
+          打开工坊，按播放。选古琴，沿第一条浪线拖动。想逐拍弹奏就点「精修」。有一段清唱录音，也可以从「写一句成曲」导入。把喜欢的版本存进曲册，再到「编曲」里把它们连起来。</p><p>点「合奏挑战」，用 D、F、J、K 跟着曲子打拍子。或者导出漫游配乐 ZIP，拖回游戏，让自己的曲子随昼夜变化。
+        </p>
+        <a class="btn" href="release/潮刻.html">开始作曲</a>　<a
+          href="release/小岞四时.mp4"
+          >听四首原曲</a
+        >
+      </div>
+      <img src="release/工坊.png" alt="海面绘谱工坊" />
+    </section>
+    <section>
+      <img
+        src="release/小岞，潮生-织谱.png"
+        alt="下方织纹记录了四条声部的完整曲谱"
+      />
+      <div>
+        <small>04　寄出去　 /　 一张图藏一首曲</small>
+        <h2>把谱织进图案</h2>
+        <p>
+          把左图保存后拖进工坊，听听织纹里藏了什么。普通明信片要发原图，织谱可以承受一定程度的缩放和
+          JPEG 压缩。请保留四边。
+        </p>
+        <a href="release/小岞，潮生-织谱.png" download>保存织谱</a>　<a
+          href="release/走到灯亮.html"
+          download
+          >带走单文件专辑</a
+        >
+      </div>
+    </section>
+    <footer>
+      本地离线作品 · 海岸与地点为艺术创作 · Mac 应用未经公证，Windows
+      版未签名。<br />建筑统计改编自 Che 等的 3D-GloBFP，按 CC BY 4.0
+      使用。项目说明及数据来源见 README.md。
+    </footer>
+  </main>
+</html>

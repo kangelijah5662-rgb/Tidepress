@@ -1,0 +1,14 @@
+config_version=5
+[application]
+config/icon="res://walk/icon.svg"
+config/name="潮刻 · 小岞，潮生"
+run/main_scene="res://demo.tscn"
+config/features=PackedStringArray("4.4","GL Compatibility")
+[display]
+window/size/viewport_width=1120
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
